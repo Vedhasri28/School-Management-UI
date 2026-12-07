@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+    --surface-cream: #FAF7F2;
+    --surface-card: #FFFFFF;
+    --surface-warm: #F4EFE6;
+    --border-warm: #EAE1D3;
+    --brand-terracotta: #C86446;
+    --brand-terracotta-dark: #AD5136;
+    --brand-sage: #4A7C59;
+    --brand-ochre: #D99B26;
+    --brand-sky: #3B7A9E;
+    --ink-primary: #2C241E;
+    --ink-secondary: #6B5E54;
+    --ink-muted: #9A8D82;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--surface-cream);
+    color: var(--ink-primary);
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tap-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.montessori-card {
+  background: #FFFFFF;
+  border: 1px solid #EAE1D3;
+  box-shadow: 0 2px 10px -2px rgba(44, 36, 30, 0.05), 0 1px 3px rgba(44, 36, 30, 0.03);
+}
+
+.montessori-card-hover {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.montessori-card-hover:hover {
+  border-color: #D8C9B5;
+  box-shadow: 0 6px 18px -4px rgba(44, 36, 30, 0.08);
+}
+
+.phone-frame {
+  box-shadow:
+    0 24px 60px -12px rgba(44, 36, 30, 0.22),
+    0 0 0 10px #2C241E,
+    0 0 0 12px #4A3F36;
+}
+
+/* Custom warm subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8CBB8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #BFA992;
+}
+
+@keyframes softPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(1.06); }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.2s ease-in-out infinite;
+}
