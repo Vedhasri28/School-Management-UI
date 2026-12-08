@@ -69,11 +69,14 @@ export const ParentApp: React.FC = () => {
   ];
 
   return (
-    <div className="flex flex-col h-full bg-[#FAF7F2]">
-      <div className="flex-1 overflow-y-auto">{renderScreen()}</div>
+    <div className="flex flex-col h-full bg-[#FAF7F2] overflow-hidden">
+      <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden">{renderScreen()}</div>
 
       {!showLogin && (
-        <nav className="shrink-0 bg-white border-t border-[#EAE1D3] px-2 py-1.5 grid grid-cols-5 gap-1">
+        <nav
+          className="shrink-0 bg-white/95 backdrop-blur-xs border-t border-[#EFE8FA] px-2.5 py-2 grid grid-cols-5 gap-1"
+          style={{ boxShadow: '0 -6px 20px rgba(108, 92, 158, 0.08)' }}
+        >
           {navItems.map((item) => {
             const Icon = item.icon;
             const active = item.match.includes(parentScreen);
@@ -81,12 +84,14 @@ export const ParentApp: React.FC = () => {
               <button
                 key={item.id}
                 onClick={() => setParentScreen(item.id)}
-                className={`tap-target flex flex-col items-center justify-center rounded-xl py-1 transition-all ${
-                  active ? 'text-[#C86446] bg-[#FDF1EC]' : 'text-[#6B5E54] hover:text-[#2C241E]'
+                className={`tap-target flex flex-col items-center justify-center rounded-2xl py-1 transition-all ${
+                  active
+                    ? 'text-[#6D4BD8] bg-gradient-to-b from-[#F3ECFF] to-[#E9DFFE] shadow-xs'
+                    : 'text-[#7A6D99] hover:text-[#33274D]'
                 }`}
               >
-                <Icon className="w-5 h-5" strokeWidth={active ? 2.4 : 1.9} />
-                <span className="text-[10px] font-bold mt-0.5 leading-none">{item.label}</span>
+                <Icon className="w-5 h-5" strokeWidth={active ? 2.5 : 1.9} />
+                <span className="text-[10px] font-extrabold mt-0.5 leading-none truncate max-w-full px-0.5">{item.label}</span>
               </button>
             );
           })}

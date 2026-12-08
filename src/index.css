@@ -18,6 +18,12 @@
     --ink-muted: #9A8D82;
   }
 
+  html, body, #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--surface-cream);
@@ -51,11 +57,13 @@
   box-shadow: 0 6px 18px -4px rgba(44, 36, 30, 0.08);
 }
 
-.phone-frame {
-  box-shadow:
-    0 24px 60px -12px rgba(44, 36, 30, 0.22),
-    0 0 0 10px #2C241E,
-    0 0 0 12px #4A3F36;
+@media (min-width: 640px) {
+  .phone-frame {
+    box-shadow:
+      0 24px 60px -12px rgba(44, 36, 30, 0.22),
+      0 0 0 10px #2C241E,
+      0 0 0 12px #4A3F36;
+  }
 }
 
 /* Custom warm subtle scrollbar */
@@ -85,3 +93,102 @@
 .animate-soft-pulse {
   animation: softPulse 2.2s ease-in-out infinite;
 }
+
+/* 3D Claymorphic Utility Surfaces (Soft Pastel Clay UI) */
+.clay-card {
+  box-shadow:
+    0 10px 22px -6px rgba(108, 92, 158, 0.14),
+    0 3px 6px -2px rgba(108, 92, 158, 0.08),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(108, 92, 158, 0.06);
+}
+
+.clay-card-hover {
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.clay-card-hover:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 26px -6px rgba(108, 92, 158, 0.19),
+    0 4px 8px -2px rgba(108, 92, 158, 0.1),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95);
+}
+
+.clay-inset {
+  box-shadow:
+    inset 0 3px 6px rgba(108, 92, 158, 0.12),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.clay-pill-btn {
+  box-shadow:
+    0 5px 12px -2px rgba(124, 92, 224, 0.42),
+    inset 0 2px 2px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(74, 48, 160, 0.28);
+}
+
+.clay-icon-purple {
+  background: linear-gradient(180deg, #A98FF8 0%, #7F5CEB 100%);
+  box-shadow: 0 5px 10px rgba(127, 92, 235, 0.32), inset 0 2px 2px rgba(255, 255, 255, 0.45);
+}
+
+.clay-icon-peach {
+  background: linear-gradient(180deg, #FF9D8A 0%, #F16D58 100%);
+  box-shadow: 0 5px 10px rgba(241, 109, 88, 0.32), inset 0 2px 2px rgba(255, 255, 255, 0.45);
+}
+
+.clay-icon-butter {
+  background: linear-gradient(180deg, #FFD36B 0%, #F0A929 100%);
+  box-shadow: 0 5px 10px rgba(240, 169, 41, 0.32), inset 0 2px 2px rgba(255, 255, 255, 0.5);
+}
+
+.clay-icon-sky {
+  background: linear-gradient(180deg, #7DC2FA 0%, #4695E6 100%);
+  box-shadow: 0 5px 10px rgba(70, 149, 230, 0.32), inset 0 2px 2px rgba(255, 255, 255, 0.45);
+}
+
+/* Harmonized claymorphic card finish inside Admin Dashboard scope */
+.admin-clay-scope .montessori-card {
+  background: #FFFFFF;
+  border: 1px solid #FFFFFF;
+  border-radius: 24px;
+  box-shadow:
+    0 10px 24px -6px rgba(108, 92, 158, 0.13),
+    0 3px 6px -2px rgba(108, 92, 158, 0.07),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95);
+}
+
+.admin-clay-scope .montessori-card-hover:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 14px 28px -6px rgba(108, 92, 158, 0.18),
+    0 4px 8px -2px rgba(108, 92, 158, 0.09),
+    inset 0 2px 3px rgba(255, 255, 255, 0.98);
+}
+
+.admin-clay-scope h1,
+.admin-clay-scope h2,
+.admin-clay-scope h3 {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', sans-serif;
+  color: #2D1F54;
+}
+
+.admin-clay-scope thead tr {
+  background: linear-gradient(90deg, #F5EFFF 0%, #FAF6FF 100%) !important;
+  border-color: #EBE2FA !important;
+  color: #5B478F !important;
+}
+
+.admin-clay-scope tbody tr {
+  border-color: #F3EEFA !important;
+}
+
+.admin-clay-scope input:not([type='checkbox']),
+.admin-clay-scope select,
+.admin-clay-scope textarea {
+  border-radius: 16px;
+}
+
+
+
