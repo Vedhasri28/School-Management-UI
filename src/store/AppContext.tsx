@@ -191,12 +191,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [language, setLanguage] = useState<Language>('en');
   const [adminRole, setAdminRole] = useState<AdminRole>('principal');
 
-  const [parentScreen, setParentScreen] = useState<string>('home');
+  const [parentScreen, setParentScreen] = useState<string>('login');
   const [teacherScreen, setTeacherScreen] = useState<string>('home');
   const [adminScreen, setAdminScreen] = useState<string>('dashboard');
   const [superAdminScreen, setSuperAdminScreen] = useState<string>('tenants');
 
-  const [parentLoggedIn, setParentLoggedIn] = useState(true);
+  const [parentLoggedIn, setParentLoggedIn] = useState(false);
   const [teacherLoggedIn, setTeacherLoggedIn] = useState(true);
   const [adminLoggedIn, setAdminLoggedIn] = useState(true);
   const [superAdminLoggedIn, setSuperAdminLoggedIn] = useState(true);

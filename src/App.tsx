@@ -139,9 +139,9 @@ const MainShell: React.FC = () => {
   const isMobileSurface = surface === 'parent' || surface === 'teacher';
 
   return (
-    <div className="h-screen flex flex-col bg-[#F3ECE1] overflow-hidden">
+    <div className="h-screen supports-[height:100dvh]:h-[100dvh] w-full max-w-full flex flex-col bg-[#F3ECE1] overflow-hidden">
       {/* Top Multi-Surface Preview Switcher Bar */}
-      <header className="shrink-0 bg-[#2C241E] text-[#FAF7F2] px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#43372E] z-30">
+      <header className="shrink-0 bg-[#2C241E] text-[#FAF7F2] px-2.5 sm:px-5 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-[#43372E] z-30">
         <div className="flex items-center gap-2.5">
           <BrandLeafMark className="w-7 h-7" />
           <div className="hidden sm:block">
@@ -208,11 +208,11 @@ const MainShell: React.FC = () => {
       {/* Main Workspace */}
       <div className="flex-1 min-h-0 relative overflow-hidden">
         {isMobileSurface && !fullWidthMobile ? (
-          <div className="h-full overflow-y-auto px-4 py-6 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8">
-            {/* Realistic Mobile-First Phone Viewport */}
-            <div className="w-full max-w-[392px] h-[760px] max-h-[calc(100vh-110px)] rounded-[40px] bg-[#FAF7F2] phone-frame overflow-hidden flex flex-col shrink-0">
-              {/* Phone Status Notch Bar */}
-              <div className="shrink-0 bg-[#FAF7F2] px-6 pt-2.5 pb-1.5 flex items-center justify-between text-[11px] font-bold text-[#2C241E]">
+          <div className="h-full overflow-y-auto overflow-x-hidden p-0 sm:px-4 sm:py-6 flex flex-col lg:flex-row items-center lg:items-start justify-center sm:gap-8">
+            {/* Realistic Mobile-First Phone Viewport (Edge-to-edge on real phones; realistic frame on tablet/laptop/desktop) */}
+            <div className="w-full h-full sm:max-w-[392px] sm:h-[760px] sm:max-h-[calc(100dvh-110px)] rounded-none sm:rounded-[40px] bg-[#FAF7F2] phone-frame overflow-hidden flex flex-col shrink-0">
+              {/* Phone Status Notch Bar (Shown inside preview frame on sm+ devices) */}
+              <div className="hidden sm:flex shrink-0 bg-[#FAF7F2] px-6 pt-2.5 pb-1.5 items-center justify-between text-[11px] font-bold text-[#2C241E]">
                 <span>9:41</span>
                 <div className="w-20 h-4 rounded-full bg-[#2C241E]" />
                 <span>5G · 96%</span>
@@ -286,7 +286,7 @@ const MainShell: React.FC = () => {
 
         {/* Live Sync Toast Stack */}
         {syncLogs.length > 0 && (
-          <div className="fixed bottom-4 right-4 z-50 space-y-2 max-w-sm pointer-events-none">
+          <div className="fixed bottom-4 left-4 right-4 sm:left-auto z-50 space-y-2 sm:max-w-sm pointer-events-none">
             {syncLogs.map((toast) => (
               <div
                 key={toast.id}
